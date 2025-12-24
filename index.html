@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Jesutofunmi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- Global Styles --- */
+html, body {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  height: 100%;
+  font-family: 'Merriweather', serif;
+  overflow-x: hidden;
+  position: relative;
+  color: #f8f1e5;
+  background: radial-gradient(circle at top, #0a0a2a, #1b1b4d); /* Elegant dark navy background */
+}
+
+/* Twinkling stars */
+.twinkle {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite alternate;
+  z-index: -2;
+}
+@keyframes twinkle {
+  0% { opacity: 0.1; transform: scale(0.5);}
+  50% { opacity: 1; transform: scale(1);}
+  100% { opacity: 0.2; transform: scale(0.7);}
+}
+
+/* Floating pink bokeh lights */
+.bokeh {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.6;
+  z-index: -1;
+  animation: floatBokeh linear infinite;
+  background: rgba(255,182,193,0.15);
+}
+@keyframes floatBokeh {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0.4; }
+  50% { transform: translateY(-200px) translateX(50px); opacity: 0.7; }
+  100% { transform: translateY(0px) translateX(0px); opacity: 0.4; }
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: rgba(255,182,193,0.8);
+  transform: rotate(-45deg);
+  border-radius: 5px 5px 0 0;
+  opacity: 0.7;
+  z-index: 0;
+  pointer-events: none;
+}
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: rgba(255,182,193,0.8);
+  border-radius: 50%;
+}
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: 10px; top: 0; }
+
+/* Gold sparkle effect */
+.gold-container {
+  position: relative;
+  display: inline-block;
+}
+.gold-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: gold;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: sparkle 1.5s infinite ease-in-out;
+}
+@keyframes sparkle {
+  0% { transform: translate(0,0) scale(0.5); opacity: 0.5; }
+  50% { transform: translate(0,-10px) scale(1.2); opacity: 1; }
+  100% { transform: translate(0,0) scale(0.5); opacity: 0.5; }
+}
+
+/* Glow behind gold text */
+.gold-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255,223,0,0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+@keyframes glowPulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+}
+
+/* Sections */
+body { scroll-snap-type: y mandatory; }
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: start;
+  padding: 80px 25px;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+  position: relative;
+  z-index: 1;
+}
+section.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Titles & text */
+h1.title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3.5rem;
+  color: #ffb6c1;
+  text-shadow: 0 0 20px #ffb6c1, 0 0 40px rgba(255,182,193,0.6);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 15px #ffb6c1, 0 0 30px rgba(255,182,193,0.4); }
+  to { text-shadow: 0 0 35px #ffb6c1, 0 0 70px rgba(255,182,193,0.7); }
+}
+
+/* Main text readability */
+p {
+  max-width: 800px;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #f8f1e5;
+}
+
+/* Gold shimmer */
+.gold {
+  font-weight: 700;
+  font-size: 1.5rem;
+  background: linear-gradient(90deg,#ffd700,#fffacd,#fff700,#ffd700);
+  background-size: 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerGlow 4s linear infinite, pulse 3s ease-in-out infinite;
+  text-shadow: 0 0 15px rgba(255,223,0,0.6), 0 0 30px rgba(255,223,0,0.4);
+  display: inline-block;
+  position: relative;
+}
+@keyframes shimmerGlow {
+  0% { background-position: 0%; }
+  100% { background-position: 400%; }
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* Anniversary & signature */
+.anniversary {
+  font-size: 2.2rem;
+  color: #ffd4e1;
+  text-shadow: 0 0 15px #ff9fc1, 0 0 30px rgba(255,100,150,0.6);
+}
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  color: #fbe3d8;
+}
+</style>
+</head>
+<body>
+
+<!-- Sections -->
+<section>
+  <h1 class="title">My Woman❤️</h1>
+  <p>December 25th will forever live gently in my heart. Not just as a date on the calendar, but as the moment our lives chose alignment. While the world celebrates light, love and togetherness, I celebrate something deeply personal, the day we stepped fully into us with clarity, intention, courage and the quiet certainty that love wasn’t just a possibility but a choice we made together.</p>
+</section>
+
+<section>
+  <p>Looking back, what amazes me most isn’t how we began, but how we’ve grown together and how being with you has shaped me. Love with you has never been about perfection or rushing, it has been about showing up, even when it’s hard and even when life feels messy. We didn’t just fall into love, we built it, nurtured it and protected it with honesty, patience and vulnerability. Every laugh, every challenge and every quiet moment has woven the fabric of something profoundly real. Loving you has taught me patience in ways nothing else ever could. You’ve shown me how to listen not just to words but to emotions, how to be present even in silence, how to stay grounded when uncertainty surrounds us and how to remain gentle even when life is loud. With you, love isn’t just something I feel, it’s something I practice every day, consciously and intentionally, because choosing you is always the easiest and most meaningful choice my heart has ever made.</p>
+</section>
+
+<section>
+  <p>You have brought peace into my life in the most unexpected way, a calm that doesn’t demand perfection but invites honesty. In your presence, I feel understood, accepted and seen. You remind me that love isn’t about having all the answers, but about standing side by side while we figure things out together. Your heart, your consistency, your care and the intentional way you love have never gone unnoticed and are never taken for granted. You’re my safe place, my constant, my calm and you’re my person, even on bad days and on silent days.</p>
+</section>
+
+<section>
+  <div class="gold-container">
+    <div class="gold-glow"></div>
+    <p class="gold">You're gold to me. Every inch of you is bright and filled with that radiant colour. Like the finest Gold of Rome, you're rare and endlessly precious.</p>
+    <div class="gold-particles" id="goldParticles"></div>
+  </div>
+</section>
+
+<section>
+  <p>What we share isn’t delicate. It is grounded, intentional and real. It is the kind of love that strengthens quietly over time, deepening with each shared experience. Every day with you adds depth and meaning to the life we’re building together and I treasure it more than words could ever express.</p>
+</section>
+
+<section>
+  <p>And because what we share is real, I want to say this with honesty and care. I know that recently there have been moments where you’ve felt less loved, and I take full responsibility for that. I know I fell short of showing you how deeply you matter to me, and I’m truly sorry for that. You deserve to feel celebrated, chosen and cherished, not only in words, but in the way I show up for you. I’m committed to loving you more intentionally, more openly and in ways that leave no room for doubt in your heart.</p>
+</section>
+
+<section>
+  <p>As we celebrate another year of choosing each other, I want you to know that my heart is not only grateful, it is committed. Committed to growing with you, to learning you in new ways as we evolve and to choosing you on the easy days while holding you closer on the difficult ones. Choosing you isn’t something I do out of habit, it’s something I do with intention, every single time.</p>
+</section>
+
+<section>
+  <p>Thank you for walking this journey with me. Thank you for believing in what we’re building. Thank you for loving me in a way that feels steady, grounding and true. I cherish the memories we’ve created and I'm looking forward to all the chapters of us yet to be uncovered and also the laughter, the lessons and the milestones coming.</p>
+</section>
+
+<section>
+  <p class="anniversary">Happy Anniversary, my Jesutofunmi❤️</p>
+  <p>You mean so much to me and I can't wait to celebrate more years being together. I love you deeply today, tomorrow, and always.</p>
+</section>
+
+<section>
+  <p class="signature">Yours in every way,<br>Oluwafikayomi❤️</p>
+</section>
+
+<script>
+// Reveal sections
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+sections.forEach(sec => observer.observe(sec));
+
+// Gold particles
+const goldContainer = document.getElementById('goldParticles');
+for(let i=0;i<50;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random()*100 + '%';
+  p.style.top = Math.random()*100 + '%';
+  p.style.animationDuration = (1 + Math.random()*2) + 's';
+  goldContainer.appendChild(p);
+}
+
+// Twinkle stars background
+for(let i=0;i<100;i++){
+  const star = document.createElement('div');
+  star.className = 'twinkle';
+  star.style.left = Math.random()*100 + 'vw';
+  star.style.top = Math.random()*100 + 'vh';
+  star.style.animationDuration = (1 + Math.random()*3) + 's';
+  document.body.appendChild(star);
+}
+
+// Pink bokeh lights
+for(let i=0;i<20;i++){
+  const bokeh = document.createElement('div');
+  bokeh.className = 'bokeh';
+  bokeh.style.left = Math.random()*100 + 'vw';
+  bokeh.style.top = Math.random()*100 + 'vh';
+  bokeh.style.width = (10 + Math.random()*20) + 'px';
+  bokeh.style.height = (10 + Math.random()*20) + 'px';
+  bokeh.style.animationDuration = (10 + Math.random()*20) + 's';
+  document.body.appendChild(bokeh);
+}
+
+// Floating hearts
+const hearts = [];
+for(let i=0;i<25;i++){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.top = Math.random()*100 + 'vh';
+  heart.style.animationDuration = (5 + Math.random()*5) + 's';
+  document.body.appendChild(heart);
+  hearts.push({el: heart, speed: Math.random()*0.5+0.5});
+}
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const currentScroll = window.scrollY;
+  const delta = currentScroll - lastScroll;
+  hearts.forEach(h => {
+    const top = parseFloat(h.el.style.top);
+    h.el.style.top = (top - delta*h.speed) + 'px';
+  });
+  lastScroll = currentScroll;
+});
+</script>
+</body>
+</html>
